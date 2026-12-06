@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06140f">
+<meta name="description" content="Messege Api — send WhatsApp messages from your own software with a clean dashboard on top of the official Meta Cloud API.">
+<title>Messege Api — WhatsApp messaging on the official Cloud API</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2322c37b'/%3E%3Cpath d='M9 22V10l7 8 7-8v12' stroke='%2306140f' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06140f;--bg2:#0a1d16;--card:#0d241b;--line:#1a3a2d;--ink:#eaf5ef;--mute:#8fa99c;--g:#22c37b;--g2:#7df0b2;--paper:#f4f8f5;--dark:#0b1f17;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:1140px;margin:auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;background:#06140fcc;backdrop-filter:blur(14px);border-bottom:1px solid #12291f}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--display);letter-spacing:-.4px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center}
+.links{display:flex;gap:28px;font-size:15px;color:var(--mute)}.links a:hover{color:#fff}
+.right{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font:600 15px var(--body);border:1px solid transparent;cursor:pointer;transition:.18s}
+.btn.p{background:var(--g);color:#032015}.btn.p:hover{background:var(--g2);transform:translateY(-1px)}
+.btn.o{border-color:var(--line);color:var(--ink);background:transparent}.btn.o:hover{border-color:var(--g);color:var(--g2)}
+.menu{display:none;background:none;border:1px solid var(--line);color:#fff;width:42px;height:42px;border-radius:12px;cursor:pointer}
+.hero{padding:96px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,#22c37b2e,transparent 65%);pointer-events:none}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--g2);font-weight:500}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #22c37b30}
+h1{font:800 clamp(40px,6vw,74px)/1.02 var(--display);letter-spacing:-2.5px;margin:22px 0 20px}
+h1 em{font-style:normal;color:var(--g)}
+.lead{font-size:18px;color:var(--mute);max-width:520px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--mute);font-size:14px}.proof b{color:var(--g)}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 40px 90px #0008}
+.chathead{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--g);color:#032015;display:grid;place-items:center;font-weight:700}
+.chathead small{display:block;color:var(--mute);font-size:12px}
+.msgs{display:grid;gap:10px;padding:18px 2px 6px}
+.m{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45}
+.m.in{background:#12342736;border:1px solid var(--line);border-top-left-radius:4px}
+.m.out{background:#155d3f;justify-self:end;border-top-right-radius:4px}
+.m small{display:block;text-align:right;font-size:11px;color:#9fd9bb;margin-top:3px}
+.pay{margin-top:14px;background:#06140f;border:1px solid var(--line);border-radius:14px;padding:14px;font:12.5px/1.7 ui-monospace,Menlo,monospace;color:var(--g2);overflow:auto;white-space:pre}
+.pay span{color:#6d8a7b}
+section{padding:92px 0}.paper{background:var(--paper);color:var(--dark)}
+.head{max-width:640px;margin-bottom:46px}.head.c{margin-inline:auto;text-align:center}
+.eyebrow{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--g);font-weight:600}.paper .eyebrow{color:#13824f}
+h2{font:800 clamp(30px,4vw,46px)/1.08 var(--display);letter-spacing:-1.4px;margin:12px 0}
+.head p{color:var(--mute);margin:0;font-size:17px}.paper .head p{color:#52665c}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#2b6b50}
+.paper .card{background:#fff;border-color:#dce7e0}.paper .card:hover{border-color:#13824f;box-shadow:0 18px 40px #0b1f170f}
+.ic{width:46px;height:46px;border-radius:14px;background:#22c37b1f;color:var(--g);display:grid;place-items:center;font-size:21px}
+.paper .ic{background:#e3f5ea;color:#13824f}
+.card h3{font:700 20px var(--display);margin:18px 0 8px;letter-spacing:-.3px}.card p{margin:0;color:var(--mute);font-size:15px}.paper .card p{color:#52665c}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border-top:2px solid var(--g);padding-top:20px}.step:before{counter-increment:s;content:"0" counter(s);font:800 44px var(--display);color:#22c37b55}
+.step h3{font:700 21px var(--display);margin:6px 0 8px}.step p{color:var(--mute);margin:0}
+.api{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.api p{color:#52665c;font-size:17px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{background:transparent;border:1px solid #2b5a45;color:#b4cfc2;padding:7px 14px;border-radius:999px;font:500 14px var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);color:#032015;border-color:var(--g)}
+.codebox{background:var(--dark);color:#bff5d7;border-radius:16px;padding:20px;font:13px/1.75 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre;position:relative;min-height:190px}
+.copy{position:absolute;top:10px;right:10px;background:#16382a;color:#bff5d7;border:1px solid #2b5a45;border-radius:8px;padding:5px 11px;font:500 12px var(--body);cursor:pointer}
+.price{max-width:760px;margin:auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px}
+.price p{color:var(--mute)}.price .cta{justify-content:center}
+.faq{max-width:780px;margin:auto}
+.faq details{border-bottom:1px solid #d5e2da;padding:20px 4px}.faq summary{cursor:pointer;font:700 18px var(--display);list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:#13824f;font-size:24px;line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{color:#52665c;margin:12px 0 0}
+.final{text-align:center;background:radial-gradient(ellipse at 50% 120%,#22c37b33,transparent 60%)}
+.final .cta{justify-content:center}
+footer{border-top:1px solid #12291f;padding:40px 0;color:var(--mute);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.fl{display:flex;gap:22px;flex-wrap:wrap}.fl a:hover{color:#fff}
+.legal{margin-top:22px;font-size:13px;color:#5f7a6d}
+@media(max-width:900px){.grid,.api{grid-template-columns:1fr}.cards,.steps{grid-template-columns:repeat(2,1fr)}.hero{padding:60px 0}section{padding:70px 0}}
+@media(max-width:760px){.menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;background:#06140ffa;backdrop-filter:blur(16px);flex-direction:column;gap:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:13px 0;border-bottom:1px solid #12291f;font-size:17px}.right .o{display:none}}
+@media(max-width:560px){.wrap{padding:0 18px}.cards,.steps{grid-template-columns:1fr}h1{letter-spacing:-1.5px}.btn{padding:12px 18px}.price{padding:28px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#top" aria-label="Messege Api home"><span class="logo"><svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M7 24V8l9 11L25 8v16" stroke="#032015" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Messege Api</a>
+<nav class="links" id="links" aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#docs">API</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="right"><a class="btn o" href="/app">Dashboard</a><a class="btn p" href="/app#send">Send a message</a><button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false" aria-controls="links">☰</button></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap grid">
+<div><span class="tag"><i></i>Built on the official WhatsApp Cloud API</span>
+<h1>WhatsApp messaging, <em>without the busywork.</em></h1>
+<p class="lead">A clean dashboard and a tiny REST API for sending customer messages, approved templates and opted-in batches — with your Meta credentials kept safely on your server.</p>
+<div class="cta"><a class="btn p" href="/app">Open the dashboard →</a><a class="btn o" href="#docs">See the API</a></div>
+<div class="proof"><span><b>✓</b> Server-side credentials</span><span><b>✓</b> Text + templates</span><span><b>✓</b> Batch sending</span></div></div>
+<div class="chat" aria-label="Illustrative example"><div class="chathead"><span class="av">M</span><div><b>Your Business</b><small>Illustrative example</small></div></div>
+<div class="msgs"><div class="m in">Hi! Has my order shipped?</div><div class="m out">Yes — order #4821 left our warehouse today. Track it here: example.com/t/4821<small>10:42 ✓✓</small></div></div>
+<div class="pay"><span>POST</span> /api/messages
+{ "to": "919876543210",
+  "body": "Order #4821 has shipped." }</div></div>
+</div></section>
+
+<section id="features"><div class="wrap"><div class="head c"><div class="eyebrow">Features</div><h2>Everything you need, nothing you don’t</h2><p>One workspace for sending, organizing and integrating WhatsApp messages.</p></div>
+<div class="cards">
+<article class="card"><div class="ic">✉</div><h3>Text messages</h3><p>Send individual messages with live WhatsApp-style preview and character counting.</p></article>
+<article class="card"><div class="ic">❒</div><h3>Approved templates</h3><p>Send Meta-approved templates to reach customers outside the 24-hour window.</p></article>
+<article class="card"><div class="ic">☰</div><h3>Batch sending</h3><p>Import a CSV or paste numbers; up to 100 opted-in recipients per batch with per-number results.</p></article>
+<article class="card"><div class="ic">☺</div><h3>Contacts</h3><p>Keep a permission-based contact list in your browser and drop it into any send in one click.</p></article>
+<article class="card"><div class="ic">⌘</div><h3>Simple REST API</h3><p>Four endpoints you can call from your site, store, CRM or backend. Clear JSON errors.</p></article>
+<article class="card"><div class="ic">⚿</div><h3>Secure by design</h3><p>Tokens live in <code>.env</code> on your server, never in the browser. Built-in rate limiting.</p></article>
+</div></div></section>
+
+<section class="paper" id="how"><div class="wrap"><div class="head"><div class="eyebrow">How it works</div><h2>Live in three steps</h2><p>From zero to your first message in a few minutes.</p></div>
+<div class="steps" style="--x:0">
+<div class="step" style="border-color:#13824f"><h3 style="color:#0b1f17">Set up Meta</h3><p style="color:#52665c">Create a Meta developer app, add WhatsApp and register a business phone number.</p></div>
+<div class="step" style="border-color:#13824f"><h3 style="color:#0b1f17">Add credentials</h3><p style="color:#52665c">Put your token and Phone Number ID in <code>.env</code> and start the server.</p></div>
+<div class="step" style="border-color:#13824f"><h3 style="color:#0b1f17">Send</h3><p style="color:#52665c">Use the dashboard or call the REST API from your own software.</p></div>
+</div></div></section>
+
+<section id="docs"><div class="wrap api"><div><div class="eyebrow">For developers</div><h2>One request. One message.</h2><p style="color:var(--mute);font-size:17px">Your server validates the recipient, forwards the request to Meta and returns clean JSON. Follow Meta’s opt-in and template rules.</p><div class="cta"><a class="btn p" href="/app#api">Full API docs →</a></div></div>
+<div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="text">Text</button><button role="tab" aria-selected="false" data-t="tpl">Template</button><button role="tab" aria-selected="false" data-t="bulk">Bulk</button></div>
+<div class="codebox" id="code" aria-live="polite"></div></div></div></section>
+
+<section class="paper" id="pricing"><div class="wrap"><div class="head c"><div class="eyebrow">Pricing</div><h2>Honest about costs</h2></div>
+<div class="price" style="background:#fff;border-color:#dce7e0;color:#0b1f17"><h3 style="font:700 24px var(--display);margin:0 0 10px">Pricing is set by Meta</h3><p style="color:#52665c">WhatsApp Business Platform charges depend on message category, country and Meta’s current rules. Review Meta’s pricing and messaging limits before going to production.</p><div class="cta"><a class="btn p" href="/app">Get started</a><a class="btn o" style="color:#0b1f17;border-color:#cfdcd4" href="https://developers.facebook.com/docs/whatsapp/pricing/" target="_blank" rel="noopener">Meta pricing ↗</a></div></div></div></section>
+
+<section class="paper" id="faq" style="padding-top:0"><div class="wrap"><div class="head c"><div class="eyebrow">FAQ</div><h2>Questions, answered</h2></div><div class="faq">
+<details><summary>Does this use the official WhatsApp API?</summary><p>Yes. It calls Meta’s WhatsApp Cloud API. Live sending needs your own Meta app, business phone number and credentials.</p></details>
+<details><summary>Can I send bulk messages?</summary><p>Yes, up to 100 unique numbers per batch, sent one by one. Only message people who opted in, honor opt-outs and use approved templates where Meta requires them.</p></details>
+<details><summary>Can I integrate with my website or app?</summary><p>Yes — call the REST endpoints from your server. Keep the API behind your own authentication before exposing it publicly.</p></details>
+<details><summary>Are WhatsApp messages free?</summary><p>Not necessarily. Meta’s pricing varies by category and country. See Meta’s official pricing page.</p></details>
+<details><summary>Why did my text message fail?</summary><p>Free-form text only works within 24 hours of the customer’s last message. Outside that window, send an approved template instead.</p></details>
+</div></div></section>
+
+<section class="final"><div class="wrap"><h2>Ready to send your first message?</h2><p style="color:var(--mute);font-size:17px;margin:0 0 28px">Open the dashboard and connect your Meta credentials.</p><div class="cta"><a class="btn p" href="/app">Launch dashboard →</a></div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div class="brand"><span class="logo"><svg width="16" height="16" viewBox="0 0 32 32" fill="none"><path d="M7 24V8l9 11L25 8v16" stroke="#032015" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>Messege Api</div>
+<div class="fl"><a href="#features">Features</a><a href="#docs">API</a><a href="#pricing">Pricing</a><a href="/app">Dashboard</a><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/" target="_blank" rel="noopener">Meta docs ↗</a></div></div>
+<div class="legal">© 2026 Messege Api. Independent project; not affiliated with or endorsed by Meta or WhatsApp.</div></div></footer>
+<script>
+(function(){
+var menu=document.getElementById('menu'),links=document.getElementById('links');
+function setMenu(o){links.classList.toggle('open',o);menu.setAttribute('aria-expanded',o)}
+menu.addEventListener('click',function(){setMenu(!links.classList.contains('open'))});
+links.addEventListener('click',function(e){if(e.target.tagName==='A')setMenu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+var S={
+text:'curl -X POST https://YOUR-DOMAIN/api/messages \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "to": "919876543210",\n    "body": "Hello from Messege Api!"\n  }\'',
+tpl:'curl -X POST https://YOUR-DOMAIN/api/templates \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "to": "919876543210",\n    "name": "hello_world",\n    "language": "en_US"\n  }\'',
+bulk:'curl -X POST https://YOUR-DOMAIN/api/bulk \\\n  -H "Content-Type: application/json" \\\n  -d \'{\n    "recipients": ["919876543210", "919876543211"],\n    "body": "Thanks for joining us!"\n  }\''};
+var box=document.getElementById('code'),cur='text';
+function show(k){cur=k;box.textContent=S[k];var b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=function(){
+(navigator.clipboard?navigator.clipboard.writeText(S[cur]):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){var r=document.createRange();r.selectNodeContents(box);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'});setTimeout(function(){b.textContent='Copy'},1800)};box.appendChild(b)}
+document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',x===t)});show(t.dataset.t)})});
+show('text');
+})();
+</script>
+</body></html>

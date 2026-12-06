@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06140f"><meta name="robots" content="noindex">
+<title>Dashboard — Messege Api</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2322c37b'/%3E%3Cpath d='M9 22V10l7 8 7-8v12' stroke='%2306140f' stroke-width='3' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f4;--panel:#fff;--ink:#0f211a;--mute:#5f736a;--line:#e0e8e4;--g:#13824f;--gb:#22c37b;--deep:#06140f;--soft:#e3f5ea;--red:#c23b3b;--amber:#8a5a10;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--g)}
+:focus-visible{outline:2px solid var(--gb);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.side{background:var(--deep);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px 18px;font:800 19px var(--display);color:#fff;text-decoration:none}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--gb);display:grid;place-items:center}
+.lbl{font-size:11px;letter-spacing:1.4px;color:#6d8a7b;font-weight:600;padding:14px 12px 6px}
+.side a.nav{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:11px;color:#a9c0b5;text-decoration:none;font-size:14.5px}
+.side a.nav:hover{background:#10291f;color:#fff}.side a.nav[aria-current=page]{background:#16382a;color:#fff}.side .i{width:20px;text-align:center}
+.sidecard{margin-top:auto;background:#0d241b;border:1px solid #1a3a2d;border-radius:14px;padding:14px;font-size:13px;color:#9ab5a8}
+.sidecard b{color:#fff;display:block;margin-bottom:3px}
+.main{min-width:0}
+.top{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5}
+.crumb{color:var(--mute);font-size:14px}.crumb b{color:var(--ink)}
+.chip{font-size:13px;font-weight:500;border-radius:999px;padding:6px 13px;border:1px solid #efd9a8;background:#fff6e0;color:var(--amber)}
+.chip.ok{background:#e3f5ea;border-color:#bfe5cf;color:var(--g)}.chip.bad{background:#fdeaea;border-color:#f3c4c4;color:var(--red)}
+.content{max-width:1180px;margin:auto;padding:32px 32px 60px}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:600;color:var(--g);text-transform:uppercase}
+h1{font:800 30px/1.1 var(--display);margin:6px 0 4px;letter-spacing:-.8px}.heading p{margin:0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:7px;justify-content:center;border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:600;font-size:14px;text-decoration:none;transition:.15s}
+.btn.p{background:var(--g);color:#fff}.btn.p:hover:not(:disabled){background:#0e6b40}.btn.s{background:#fff;border-color:var(--line);color:var(--ink)}.btn.s:hover{border-color:var(--g)}
+.btn.sm{padding:6px 11px;font-size:13px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.stat{padding:16px 18px}.stat small{color:var(--mute);font-size:13px}.stat b{display:block;font:800 28px var(--display);margin-top:4px}
+.panel{padding:22px;margin-bottom:16px}.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.ph h2{font:700 17px var(--display);margin:0}.ph span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:16px;align-items:start}
+.notice{padding:13px 15px;border-radius:12px;background:#fff6e0;border:1px solid #f0dfb2;color:#6f4b0c;font-size:14px;margin-bottom:16px}
+.notice.info{background:#eaf3ff;border-color:#c9dcf5;color:#234a78}
+.f{margin-bottom:15px}.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f input,.f textarea,.f select{width:100%;border:1px solid #d3ded8;border-radius:11px;padding:11px 13px;background:#fbfdfc;font-size:15px}
+.f textarea{min-height:130px;resize:vertical}.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--gb);box-shadow:0 0 0 3px #22c37b25}
+.hint{font-size:13px;color:var(--mute);margin-top:5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:inline-flex;background:#eef3f0;border-radius:11px;padding:4px;margin-bottom:16px}.seg button{border:0;background:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:14px;color:var(--mute)}.seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0001}
+.phone{background:#e8dfd3;border-radius:16px;padding:12px;min-height:200px}.pbar{background:#075e48;color:#fff;border-radius:10px;padding:9px 12px;font-size:13px}
+.bubble{background:#fff;border-radius:2px 12px 12px 12px;padding:10px 12px;margin-top:12px;max-width:92%;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 3px #0002}
+.bubble.ph0{color:#8a9a92}.time{font-size:11px;color:#8a9a92;text-align:right;margin-top:4px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--line);letter-spacing:.5px}
+td{padding:11px 8px;border-bottom:1px solid #eef2f0;font-size:14px;vertical-align:middle}.tw{overflow:auto}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#fdeaea;color:var(--red)}.pill.ok{background:#e3f5ea;color:var(--g)}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.tip{display:flex;gap:12px;padding:13px;background:#f6faf8;border-radius:12px;margin-bottom:10px;font-size:14px;color:var(--mute)}.tip b{color:var(--ink)}
+.code{background:var(--deep);color:#bff5d7;border-radius:12px;padding:16px;font:13px/1.7 ui-monospace,Menlo,monospace;overflow:auto;white-space:pre}
+.bar{display:flex;gap:10px;flex-wrap:wrap}.bar input{flex:1;min-width:160px;border:1px solid #d3ded8;border-radius:11px;padding:10px 13px;font-size:15px}
+.toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:50;max-width:min(380px,calc(100vw - 40px))}
+.toast{background:#10291f;color:#fff;border-radius:12px;padding:12px 16px;font-size:14px;box-shadow:0 10px 30px #0004;animation:in .2s}.toast.err{background:#7a2323}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+dialog{border:0;border-radius:18px;padding:24px;max-width:420px;width:calc(100% - 40px);box-shadow:0 30px 80px #0006}dialog::backdrop{background:#06140f99}
+dialog h3{font:700 19px var(--display);margin:0 0 8px}dialog p{color:var(--mute);margin:0 0 20px}dialog .bar{justify-content:flex-end}
+.tabbar{display:none}
+@media(max-width:1000px){.app{grid-template-columns:70px minmax(0,1fr)}.side .t,.side .lbl,.sidecard,.brand span.n{display:none}.side{padding:18px 8px;align-items:center}.side a.nav{padding:12px}.brand{padding:0 0 14px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:680px){.app{display:block}.side{display:none}.top{padding:0 16px;height:56px}.content{padding:20px 16px 100px}h1{font-size:25px}.row{grid-template-columns:1fr}.panel{padding:16px}
+.tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--deep);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.tabbar a{display:grid;justify-items:center;gap:1px;color:#8aa699;text-decoration:none;font-size:11px;padding:6px 0;border-radius:10px}.tabbar a[aria-current=page]{color:#fff;background:#16382a}.tabbar .i{font-size:18px}.toasts{bottom:84px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side">
+<a class="brand" href="/"><span class="logo"><svg width="17" height="17" viewBox="0 0 32 32" fill="none"><path d="M7 24V8l9 11L25 8v16" stroke="#032015" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span class="n">Messege Api</span></a>
+<div class="lbl">WORKSPACE</div>
+<a class="nav" href="#overview" data-p="overview"><span class="i">▦</span><span class="t">Overview</span></a>
+<a class="nav" href="#send" data-p="send"><span class="i">➤</span><span class="t">Send message</span></a>
+<a class="nav" href="#bulk" data-p="bulk"><span class="i">☰</span><span class="t">Bulk messaging</span></a>
+<a class="nav" href="#contacts" data-p="contacts"><span class="i">☺</span><span class="t">Contacts</span></a>
+<div class="lbl">DEVELOPER</div>
+<a class="nav" href="#api" data-p="api"><span class="i">{}</span><span class="t">API docs</span></a>
+<a class="nav" href="#settings" data-p="settings"><span class="i">⚙</span><span class="t">Settings</span></a>
+<div class="sidecard"><b id="sideTitle">Checking…</b><span id="sideText">Contacting the server.</span></div>
+</aside>
+<main class="main">
+<header class="top"><div class="crumb">Workspace / <b id="crumb">Overview</b></div><span class="chip" id="chip">● Checking…</span></header>
+<div class="content">
+
+<section class="page" id="p-overview"><div class="heading"><div><div class="eyebrow">Workspace</div><h1>Overview</h1><p>Send WhatsApp messages and keep track of activity.</p></div><a class="btn p" href="#send">＋ New message</a></div>
+<div class="notice" id="setupNotice" hidden><b>Setup required.</b> Live sending is off until you add <code>WHATSAPP_TOKEN</code> and <code>PHONE_NUMBER_ID</code> to <code>.env</code>. <a href="#settings">See how →</a></div>
+<div class="stats"><div class="stat"><small>Messages sent</small><b id="sSent">0</b></div><div class="stat"><small>Failed</small><b id="sFail">0</b></div><div class="stat"><small>Contacts</small><b id="sCont">0</b></div><div class="stat"><small>API status</small><b id="sApi" style="font-size:19px;padding-top:7px">—</b></div></div>
+<div class="two"><div class="panel"><div class="ph"><h2>Recent activity</h2><button class="btn s sm" id="clearAct">Clear</button></div><div class="tw"><table><thead><tr><th>RECIPIENT</th><th>MESSAGE</th><th>STATUS</th><th>TIME</th></tr></thead><tbody id="act"></tbody></table></div></div>
+<div class="panel"><div class="ph"><h2>Quick start</h2></div><div class="tip"><b>①</b><div><b>Set up Meta</b><br>Create an app and add WhatsApp.</div></div><div class="tip"><b>②</b><div><b>Add credentials</b><br>Token + Phone Number ID in <code>.env</code>.</div></div><div class="tip"><b>③</b><div><b>Send</b><br>Use Send message or the API.</div></div></div></div></section>
+
+<section class="page" id="p-send"><div class="heading"><div><div class="eyebrow">Messaging</div><h1>Send a message</h1><p>One recipient, one message.</p></div></div>
+<div class="two"><div class="panel"><div class="seg" role="tablist"><button role="tab" id="mText" aria-selected="true">Text</button><button role="tab" id="mTpl" aria-selected="false">Template</button></div>
+<form id="sendForm" novalidate>
+<div class="f"><label for="to">Recipient phone number</label><input id="to" inputmode="tel" autocomplete="off" placeholder="919876543210" list="cl"><datalist id="cl"></datalist><div class="hint">Country code first, no “+”. Spaces and dashes are removed automatically.</div></div>
+<div id="textFields"><div class="notice info">Free-form text only works within 24 hours of the customer’s last message. Otherwise use a template.</div>
+<div class="f"><label for="msg">Message</label><textarea id="msg" maxlength="4096" placeholder="Type your message…"></textarea><div class="hint"><span id="cc">0</span> / 4096</div></div></div>
+<div id="tplFields" hidden><div class="row"><div class="f"><label for="tn">Template name</label><input id="tn" placeholder="hello_world" autocomplete="off"></div><div class="f"><label for="tl">Language code</label><input id="tl" value="en_US" autocomplete="off"></div></div><div class="hint" style="margin:-6px 0 14px">Must be approved in your Meta account. Templates without variables only.</div></div>
+<button class="btn p" id="sendBtn" type="submit">➤ Send message</button></form></div>
+<div class="panel"><div class="ph"><h2>Preview</h2><span>WhatsApp style</span></div><div class="phone"><div class="pbar">WhatsApp Business</div><div class="bubble ph0" id="prev">Your message preview appears here…</div><div class="time">now ✓✓</div></div></div></div></section>
+
+<section class="page" id="p-bulk"><div class="heading"><div><div class="eyebrow">Campaigns</div><h1>Bulk messaging</h1><p>Send to a batch of opted-in recipients.</p></div></div>
+<div class="notice">Only message people who opted in. Max 100 unique numbers per batch, sent one at a time. Don’t close this tab while sending.</div>
+<div class="two"><div class="panel">
+<div class="f"><label for="csv">Import CSV</label><input type="file" id="csv" accept=".csv,.txt,text/csv"><div class="hint">Use a column named phone / number / mobile, or one number per row.</div></div>
+<div class="f"><label for="nums">Recipients</label><textarea id="nums" style="min-height:110px" placeholder="919876543210&#10;919876543211"></textarea><div class="hint"><span id="nc">0 valid numbers</span> · <a href="#" id="addAll">Add all saved contacts</a> · <a href="#" id="clrNums">Clear</a></div></div>
+<div class="seg" role="tablist"><button role="tab" id="bText" aria-selected="true">Text</button><button role="tab" id="bTpl" aria-selected="false">Template</button></div>
+<div id="bTextF" class="f"><label for="bmsg">Message</label><textarea id="bmsg" maxlength="4096" style="min-height:100px"></textarea></div>
+<div id="bTplF" hidden class="row"><div class="f"><label for="btn1">Template name</label><input id="btn1" placeholder="hello_world"></div><div class="f"><label for="btl">Language code</label><input id="btl" value="en_US"></div></div>
+<button class="btn p" id="bulkBtn">➤ Send batch</button></div>
+<div class="panel"><div class="ph"><h2>Checklist</h2></div><div class="tip"><b>✓</b><div><b>Permission first</b><br>Every recipient opted in.</div></div><div class="tip"><b>✓</b><div><b>Templates</b><br>Needed outside the 24-hour window.</div></div><div class="tip"><b>✓</b><div><b>Opt-outs</b><br>Remove anyone who asks to stop.</div></div></div></div>
+<div class="panel"><div class="ph"><h2>Batch results</h2><span id="bsum">No batch sent</span></div><div id="bres" class="empty">Results will appear here.</div></div></section>
+
+<section class="page" id="p-contacts"><div class="heading"><div><div class="eyebrow">Audience</div><h1>Contacts</h1><p>Stored only in this browser. Only add people who gave permission.</p></div></div>
+<div class="panel"><div class="bar" style="margin-bottom:14px"><input id="cn" placeholder="Name" aria-label="Contact name"><input id="cp" inputmode="tel" placeholder="Phone with country code" aria-label="Contact phone"><button class="btn p" id="addC">＋ Add</button></div>
+<div class="tw"><table><thead><tr><th>NAME</th><th>PHONE</th><th></th></tr></thead><tbody id="ct"></tbody></table></div></div></section>
+
+<section class="page" id="p-api"><div class="heading"><div><div class="eyebrow">Developer</div><h1>API documentation</h1><p>All endpoints accept and return JSON. Add authentication before exposing publicly.</p></div></div>
+<div class="panel"><div class="ph"><h2>Send text</h2><span>POST /api/messages</span></div><div class="code">curl -X POST https://YOUR-DOMAIN/api/messages \
+  -H "Content-Type: application/json" \
+  -d '{"to":"919876543210","body":"Hello from Messege Api!"}'</div></div>
+<div class="panel"><div class="ph"><h2>Send template</h2><span>POST /api/templates</span></div><div class="code">{ "to": "919876543210", "name": "hello_world", "language": "en_US" }</div></div>
+<div class="panel"><div class="ph"><h2>Bulk send</h2><span>POST /api/bulk</span></div><div class="code">{ "recipients": ["919876543210","919876543211"], "body": "Hello!" }
+// or send a template to everyone:
+{ "recipients": [...], "template": { "name": "hello_world", "language": "en_US" } }</div><p class="hint">1–100 recipients. Response lists per-number success or error.</p></div>
+<div class="panel"><div class="ph"><h2>Status</h2><span>GET /api/status</span></div><div class="code">curl https://YOUR-DOMAIN/api/status</div></div>
+<div class="panel"><div class="ph"><h2>Errors</h2></div><p class="hint" style="margin:0">Errors return <code>{"error":"…"}</code> with HTTP 400 (invalid input), 429 (rate limited), 503 (not configured) or Meta’s status code.</p></div></section>
+
+<section class="page" id="p-settings"><div class="heading"><div><div class="eyebrow">Configuration</div><h1>Settings</h1><p>Connect the WhatsApp Cloud API.</p></div></div>
+<div class="notice">Never paste your access token into a web page. Set it only in the private <code>.env</code> file on your server.</div>
+<div class="panel"><div class="ph"><h2>Connection</h2><span id="setStatus">Checking…</span></div>
+<div class="f"><label>Phone Number ID</label><input id="pid" disabled placeholder="Set PHONE_NUMBER_ID in .env"></div><div class="f"><label>Access token</label><input value="••••••••••••••••" disabled></div>
+<button class="btn s" id="refresh">↻ Refresh</button></div>
+<div class="panel"><div class="ph"><h2>Setup guide</h2></div><ol style="line-height:2;padding-left:20px;margin:0"><li>Create an app at <a href="https://developers.facebook.com/apps/" target="_blank" rel="noopener">Meta for Developers</a> and add <b>WhatsApp</b>.</li><li>Under WhatsApp → API Setup, copy the Phone Number ID and an access token.</li><li>Copy <code>.env.example</code> to <code>.env</code> and fill in both values.</li><li>Restart the server, then press Refresh above.</li><li>For production use a permanent system-user token and complete business verification.</li></ol></div></section>
+
+</div></main></div>
+<nav class="tabbar" aria-label="Mobile">
+<a href="#overview" data-p="overview"><span class="i">▦</span>Home</a><a href="#send" data-p="send"><span class="i">➤</span>Send</a><a href="#bulk" data-p="bulk"><span class="i">☰</span>Bulk</a><a href="#contacts" data-p="contacts"><span class="i">☺</span>Contacts</a><a href="#api" data-p="api"><span class="i">{}</span>API</a><a href="#settings" data-p="settings"><span class="i">⚙</span>Setup</a></nav>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dlg"><h3 id="dT"></h3><p id="dP"></p><div class="bar"><button class="btn s" id="dNo">Cancel</button><button class="btn p" id="dYes">Send</button></div></dialog>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var contacts=store.get('mg.contacts',[]),activity=store.get('mg.activity',[]),stats=store.get('mg.stats',{sent:0,failed:0});
+var configured=false,sending=false;
+var titles={overview:'Overview',send:'Send message',bulk:'Bulk messaging',contacts:'Contacts',api:'API docs',settings:'Settings'};
+
+function toast(m,err){var t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;$('toasts').appendChild(t);setTimeout(function(){t.remove()},4500)}
+function confirmDlg(title,text,yes){return new Promise(function(res){var d=$('dlg');$('dT').textContent=title;$('dP').textContent=text;$('dYes').textContent=yes||'Send';
+function done(v){d.close();res(v)}$('dYes').onclick=function(){done(true)};$('dNo').onclick=function(){done(false)};d.oncancel=function(){res(false)};d.showModal()})}
+
+/* routing */
+function route(){var p=(location.hash||'#overview').slice(1);if(!titles[p])p='overview';
+document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('active',s.id==='p-'+p)});
+document.querySelectorAll('[data-p]').forEach(function(a){if(a.dataset.p===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+$('crumb').textContent=titles[p];document.title=titles[p]+' — Messege Api';window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+
+/* status */
+function status(){return fetch('/api/status').then(function(r){return r.json()}).then(function(d){configured=!!d.configured;
+$('chip').textContent=configured?'● Connected':'● Setup required';$('chip').className='chip'+(configured?' ok':'');
+$('sApi').textContent=configured?'Connected':'Not connected';$('setStatus').textContent=configured?'Connected':'Not configured';
+$('pid').value=d.phoneNumberId||'';$('setupNotice').hidden=configured;
+$('sideTitle').textContent=configured?'Live mode':'Setup needed';$('sideText').textContent=configured?'Meta Cloud API is connected.':'Add credentials in Settings.'}).catch(function(){configured=false;
+$('chip').textContent='● Server offline';$('chip').className='chip bad';$('sApi').textContent='Offline';$('setStatus').textContent='Server unreachable';$('sideTitle').textContent='Server offline';$('sideText').textContent='Start it with npm start.'})}
+$('refresh').onclick=function(){status().then(function(){toast(configured?'Connected to Meta Cloud API.':'Not configured yet.',!configured)})};
+
+/* render */
+function stamp(){return new Date().toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
+function render(){$('sSent').textContent=stats.sent;$('sFail').textContent=stats.failed;$('sCont').textContent=contacts.length;
+$('act').innerHTML=activity.length?activity.slice(0,10).map(function(a){return'<tr><td>+'+esc(a.to)+'</td><td>'+esc(a.msg.length>34?a.msg.slice(0,34)+'…':a.msg)+'</td><td><span class="pill'+(a.ok?' ok':'')+'" title="'+esc(a.err||'')+'">'+(a.ok?'Sent':'Failed')+'</span></td><td>'+esc(a.time)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="empty">No messages yet.</td></tr>';
+$('ct').innerHTML=contacts.length?contacts.map(function(c,i){return'<tr><td>'+esc(c.name)+'</td><td>+'+esc(c.phone)+'</td><td style="text-align:right;white-space:nowrap"><button class="btn s sm" data-use="'+i+'">Message</button> <button class="btn s sm" data-del="'+i+'" aria-label="Remove '+esc(c.name)+'">✕</button></td></tr>'}).join(''):'<tr><td colspan="3" class="empty">No contacts yet.</td></tr>';
+$('cl').innerHTML=contacts.map(function(c){return'<option value="'+esc(c.phone)+'">'+esc(c.name)+'</option>'}).join('')}
+function log(to,msg,ok,err){activity.unshift({to:to,msg:msg,ok:ok,err:err||'',time:stamp()});activity=activity.slice(0,50);ok?stats.sent++:stats.failed++}
+function persist(){store.set('mg.activity',activity);store.set('mg.stats',stats);render()}
+$('clearAct').onclick=function(){activity=[];stats={sent:0,failed:0};persist()};
+
+/* api */
+function post(path,data){return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw new Error(d.error||'Request failed ('+r.status+')');return d})},function(){throw new Error('Cannot reach the server. Is it running?')})}
+var digits=function(s){return String(s).replace(/\D/g,'')};
+
+/* send */
+var mode='text';
+function setMode(m){mode=m;$('mText').setAttribute('aria-selected',m==='text');$('mTpl').setAttribute('aria-selected',m==='tpl');$('textFields').hidden=m!=='text';$('tplFields').hidden=m!=='tpl';preview()}
+$('mText').onclick=function(){setMode('text')};$('mTpl').onclick=function(){setMode('tpl')};
+function preview(){var p=$('prev'),t=mode==='text'?$('msg').value:($('tn').value?'Template: '+$('tn').value+' ('+$('tl').value+')':'');p.textContent=t||'Your message preview appears here…';p.classList.toggle('ph0',!t)}
+$('msg').oninput=function(){$('cc').textContent=this.value.length;preview()};$('tn').oninput=$('tl').oninput=preview;
+$('sendForm').onsubmit=function(e){e.preventDefault();if(sending)return;var to=digits($('to').value);
+if(to.length<8||to.length>15)return toast('Enter a valid number with country code.',true);
+var url,body,label;
+if(mode==='text'){body=$('msg').value.trim();if(!body)return toast('Type a message first.',true);url='/api/messages';label=body;body={to:to,body:body}}
+else{var n=$('tn').value.trim();if(!/^[a-z0-9_]+$/i.test(n))return toast('Enter a valid template name.',true);url='/api/templates';label='Template: '+n;body={to:to,name:n,language:$('tl').value.trim()||'en_US'}}
+sending=true;$('sendBtn').disabled=true;$('sendBtn').textContent='Sending…';
+post(url,body).then(function(){log(to,label,true);toast('Accepted by WhatsApp API.');if(mode==='text'){$('msg').value='';$('cc').textContent='0';preview()}},function(err){log(to,label,false,err.message);toast(err.message,true)}).then(function(){sending=false;$('sendBtn').disabled=false;$('sendBtn').textContent='➤ Send message';persist()})};
+
+/* bulk */
+var bmode='text';
+function setB(m){bmode=m;$('bText').setAttribute('aria-selected',m==='text');$('bTpl').setAttribute('aria-selected',m==='tpl');$('bTextF').hidden=m!=='text';$('bTplF').hidden=m!=='tpl'}
+$('bText').onclick=function(){setB('text')};$('bTpl').onclick=function(){setB('tpl')};
+function parseNums(s){var seen={},out=[];String(s).split(/[\n,;\t ]+/).forEach(function(x){var d=digits(x);if(d.length>=8&&d.length<=15&&!seen[d]){seen[d]=1;out.push(d)}});return out}
+function countNums(){var n=parseNums($('nums').value).length;$('nc').textContent=n+' valid number'+(n===1?'':'s')+(n>100?' — over the 100 limit':'');$('nc').style.color=n>100?'#c23b3b':''}
+$('nums').oninput=countNums;
+$('clrNums').onclick=function(e){e.preventDefault();$('nums').value='';countNums()};
+$('addAll').onclick=function(e){e.preventDefault();if(!contacts.length)return toast('No saved contacts yet.',true);$('nums').value=parseNums($('nums').value+'\n'+contacts.map(function(c){return c.phone}).join('\n')).join('\n');countNums()};
+function parseCsv(t){var rows=[],row=[],cell='',q=false;t=t.replace(/^\uFEFF/,'');
+for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+else if(c==='"')q=true;else if(c===','||c===';'||c==='\t'){row.push(cell);cell=''}
+else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}
+if(cell||row.length){row.push(cell);rows.push(row)}return rows}
+$('csv').onchange=function(){var f=this.files[0],inp=this;if(!f)return;if(f.size>2e6){inp.value='';return toast('File too large (max 2 MB).',true)}
+f.text().then(function(t){var rows=parseCsv(t).filter(function(r){return r.some(function(c){return c.trim()})});if(!rows.length)return toast('That file is empty.',true);
+var idx=-1;rows[0].forEach(function(c,i){if(idx<0&&/^(phone|phone[ _]?number|number|mobile|whatsapp|tel)$/i.test(c.trim()))idx=i});
+var found=[];if(idx>=0)rows.slice(1).forEach(function(r){if(r[idx])found.push(r[idx])});
+else rows.forEach(function(r){var c=r.find(function(x){var d=digits(x);return d.length>=8&&d.length<=15});if(c)found.push(c)});
+var all=parseNums($('nums').value+'\n'+found.join('\n'));$('nums').value=all.join('\n');countNums();
+toast(found.length?'Imported '+found.length+' row(s). Review before sending.':'No phone numbers found in that file.',!found.length)},function(){toast('Could not read that file.',true)});inp.value=''};
+$('bulkBtn').onclick=function(){if(sending)return;var list=parseNums($('nums').value),payload={recipients:list},label;
+if(!list.length)return toast('Add at least one valid number.',true);if(list.length>100)return toast('Max 100 per batch — please split your list.',true);
+if(bmode==='text'){var b=$('bmsg').value.trim();if(!b)return toast('Write a message first.',true);payload.body=b;label=b}
+else{var n=$('btn1').value.trim();if(!/^[a-z0-9_]+$/i.test(n))return toast('Enter a valid template name.',true);payload.template={name:n,language:$('btl').value.trim()||'en_US'};label='Template: '+n}
+confirmDlg('Send to '+list.length+' recipient'+(list.length>1?'s':'')+'?','Confirm every recipient has opted in to receive this message.','Send batch').then(function(ok){if(!ok)return;
+sending=true;$('bulkBtn').disabled=true;$('bulkBtn').textContent='Sending… keep this tab open';
+post('/api/bulk',payload).then(function(d){d.results.forEach(function(x){log(x.to,label,x.success,x.error)});
+$('bsum').textContent=d.sent+' sent · '+d.failed+' failed'+(d.attempted<d.total?' · stopped early':'');
+$('bres').className='';$('bres').innerHTML='<div class="tw">'+d.results.map(function(x){return'<div style="padding:9px 0;border-bottom:1px solid #eef2f0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>+'+esc(x.to)+'</span><span class="pill'+(x.success?' ok':'')+'">'+(x.success?'Sent':'Failed')+'</span>'+(x.error?'<div class="hint" style="width:100%;margin:0">'+esc(x.error)+'</div>':'')+'</div>'}).join('')+'</div>';
+toast('Batch done: '+d.sent+' sent, '+d.failed+' failed.',d.failed>0)},function(err){toast(err.message,true)}).then(function(){sending=false;$('bulkBtn').disabled=false;$('bulkBtn').textContent='➤ Send batch';persist()})})};
+
+/* contacts */
+$('addC').onclick=function(){var name=$('cn').value.trim(),phone=digits($('cp').value);
+if(!name)return toast('Enter a name.',true);if(phone.length<8||phone.length>15)return toast('Enter a valid number with country code.',true);
+if(contacts.some(function(c){return c.phone===phone}))return toast('That number is already saved.',true);
+contacts.push({name:name,phone:phone});store.set('mg.contacts',contacts);$('cn').value=$('cp').value='';render();toast('Contact saved.')};
+$('cp').onkeydown=$('cn').onkeydown=function(e){if(e.key==='Enter')$('addC').click()};
+$('ct').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.del!==undefined){contacts.splice(+b.dataset.del,1);store.set('mg.contacts',contacts);render()}
+else if(b.dataset.use!==undefined){$('to').value=contacts[+b.dataset.use].phone;location.hash='#send';setTimeout(function(){$('msg').focus()},50)}};
+
+route();render();countNums();status();setInterval(function(){if(!document.hidden)status()},30000);
+})();
+</script>
+</body></html>
