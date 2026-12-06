@@ -1,0 +1,9 @@
+{
+  "name": "messege-api",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Messege Api — WhatsApp Cloud API dashboard (zero dependencies)",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}
